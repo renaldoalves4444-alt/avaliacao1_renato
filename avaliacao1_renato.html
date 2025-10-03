@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema Escolar & Conversão de Temperatura</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    .section {
+      margin-bottom: 40px;
+      padding: 20px;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+    }
+    .section h2 {
+      margin-top: 0;
+    }
+    .resultado {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #f0f0f0;
+      border-radius: 4px;
+    }
+    label, input {
+      display: inline-block;
+      margin: 4px 0;
+    }
+    input[type="number"] {
+      width: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section" id="sec-escolar">
+    <h2>Atividade 01 – Sistema Escolar (Notas)</h2>
+    <p>Digite as 8 notas anuais (uma para cada bimestre):</p>
+    <div id="inputs-notas">
+      <!-- Os campos de input serão criados via JavaScript -->
+    </div>
+    <button onclick="calcularMedias()">Calcular Médias</button>
+    <div class="resultado" id="resultado-escolar"></div>
+  </div>
+
+  <div class="section" id="sec-temperatura">
+    <h2>Atividade 02 – Conversão de Temperatura</h2>
+    <label for="celsius">Temperatura em Celsius (°C): </label>
+    <input type="number" id="celsius" step="0.01" />
+    <button onclick="converterTemperatura()">Converter</button>
+    <div class="resultado" id="resultado-temperatura"></div>
+  </div>
+
+  <script>
+    // --- Cria dinamicamente os campos para inserir as 8 notas ---
+    const divNotas = document.getElementById("inputs-notas");
+    for (let i = 0; i < 8; i++) {
+      const lbl = document.createElement("label");
+      lbl.textContent = (i+1) + "º Bimestre: ";
+      const inp = document.createElement("input");
+      inp.type = "number";
+      inp.step = "0.01";
+      inp.id = "nota" + i;
+      inp.min = "0";
+      inp.max = "10";
+      lbl.htmlFor = inp.id;
+
+      divNotas.appendChild(lbl);
+      divNotas.appendChild(inp);
+      divNotas.appendChild(document.createElement("br"));
+    }
+
+    function calcularMedias() {
+      // Ler as 8 notas
+      let notas = [];
+      for (let i = 0; i < 8; i++) {
+        const v = parseFloat(document.getElementById("nota" + i).value);
+        if (isNaN(v)) {
+          alert("Por favor preencha todas as notas.");
+          return;
+        }
+        notas.push(v);
+      }
+
+      // Se for 2 semestres (4 bimestres por semestre):
+      const mediaSem1 = (notas[0] + notas[1] + notas[2] + notas[3]) / 4.0;
+      const mediaSem2 = (notas[4] + notas[5] + notas[6] + notas[7]) / 4.0;
+      const mediaFinal = (mediaSem1 + mediaSem2) / 2.0;
+
+      // Montar texto de resultado
+      let texto = "";
+      texto += `1º Bimestre: ${notas[0].toFixed(2)}<br>`;
+      texto += `2º Bimestre: ${notas[1].toFixed(2)}<br>`;
+      texto += `3º Bimestre: ${notas[2].toFixed(2)}<br>`;
+      texto += `4º Bimestre: ${notas[3].toFixed(2)}<br>`;
+      texto += `<strong>1º Semestre: ${mediaSem1.toFixed(2)}</strong><br>`;
+      texto += "----------------------<br>";
+      texto += `5º Bimestre: ${notas[4].toFixed(2)}<br>`;
+      texto += `6º Bimestre: ${notas[5].toFixed(2)}<br>`;
+      texto += `7º Bimestre: ${notas[6].toFixed(2)}<br>`;
+      texto += `8º Bimestre: ${notas[7].toFixed(2)}<br>`;
+      texto += `<strong>2º Semestre: ${mediaSem2.toFixed(2)}</strong><br>`;
+      texto += "-----------------------<br>";
+      texto += `<strong>Média Final: ${mediaFinal.toFixed(2)}</strong>`;
+
+      document.getElementById("resultado-escolar").innerHTML = texto;
+    }
+
+    function converterTemperatura() {
+      const celsiusVal = parseFloat(document.getElementById("celsius").value);
+      if (isNaN(celsiusVal)) {
+        alert("Digite um valor válido para Celsius.");
+        return;
+      }
+      const fahrenheit = (celsiusVal * 9.0 / 5.0) + 32.0;
+      const kelvin = celsiusVal + 273.15;
+
+      let texto = "";
+      texto += `Temperatura em Celsius: ${celsiusVal.toFixed(2)} °C<br>`;
+      texto += `Temperatura em Fahrenheit: ${fahrenheit.toFixed(2)} °F<br>`;
+      texto += `Temperatura em Kelvin: ${kelvin.toFixed(2)} K`;
+
+      document.getElementById("resultado-temperatura").innerHTML = texto;
+    }
+  </script>
+
+</body>
+</html>
